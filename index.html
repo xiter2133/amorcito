@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --primary-color: #ffb6c1;
+            --accent-color: #ff69b4;
+            --text-color: #4a4a4a;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header { text-align: center; padding: 30px 10px 10px 10px; }
+        header h1 { font-family: 'Sacramento', cursive; font-size: 3.5rem; color: var(--accent-color); margin-bottom: 5px; }
+        header p { font-size: 1.1rem; color: #666; }
+
+        .container { max-width: 1000px; margin: 0 auto; position: relative; padding-bottom: 50px; width: 100%; }
+        .page-section { display: block; animation: fadeIn 0.5s; }
+        .hidden { display: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Collage Principal */
+        .main-collage { background: var(--card-bg); padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3); margin: 30px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; max-width: 900px; }
+        .collage-item { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); aspect-ratio: 1 / 1; }
+        .collage-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .collage-item:hover img { transform: scale(1.08); }
+
+        /* Sección Gaming */
+        .gaming-section { background: linear-gradient(135deg, #2c2c54, #40407a); color: white; padding: 25px; border-radius: 20px; margin: 30px 0; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .gaming-section h2 { font-size: 1.8rem; margin-bottom: 15px; color: #ff7675; }
+        .gaming-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+        .gaming-card { background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 10px; width: 250px; }
+        .gaming-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+        .gaming-card p { font-size: 0.9rem; }
+
+        /* Botones */
+        .btn-action { background-color: var(--accent-color); color: white; border: none; padding: 12px 30px; font-size: 1.1rem; font-weight: bold; border-radius: 30px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4); transition: 0.3s; margin: 10px; font-family: 'Quicksand', sans-serif; }
+        .btn-action:hover { background-color: #ff479b; transform: scale(1.05); }
+        .btn-back { background-color: #ddd; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; color: #555; font-family: 'Quicksand', sans-serif; transition: 0.3s; }
+        .btn-back:hover { background-color: #ccc; }
+
+        /* Cartas */
+        .letters-container { text-align: center; padding: 20px; }
+        .letters-container h2 { font-size: 2.2rem; color: var(--accent-color); margin-bottom: 5px; font-family: 'Sacramento', cursive; }
+        .envelope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 25px auto; max-width: 800px; }
+        .envelope { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; border: 2px dashed var(--primary-color); min-height: 120px; }
+        .envelope:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(255, 182, 193, 0.4); }
+        .envelope span { font-size: 2rem; margin-bottom: 5px; }
+        .envelope p { font-weight: bold; color: var(--accent-color); font-size: 1rem; text-align: center; }
+        .letter-modal { display: none; background: white; padding: 25px; border-radius: 15px; max-width: 500px; margin: 20px auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; animation: fadeIn 0.4s ease; border: 2px solid var(--primary-color); }
+        .letter-modal h3 { color: var(--accent-color); margin-bottom: 10px; font-family: 'Sacramento', cursive; font-size: 2rem;}
+        .letter-modal p { font-size: 1.1rem; color: var(--text-color); line-height: 1.6; margin-bottom: 15px; }
+
+        /* Rompecabezas */
+        .puzzle-container { text-align: center; padding: 20px; }
+        .puzzle-container h2 { font-size: 2.2rem; color: var(--accent-color); margin-bottom: 5px; font-family: 'Sacramento', cursive; }
+        .puzzle-board { width: 303px; height: 303px; margin: 20px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--primary-color); border: 3px solid var(--primary-color); border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .puzzle-tile { width: 100px; height: 100px; background-image: url('Foto_puzzle.jpg'); background-size: 300px 300px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border-radius: 2px; }
+        .puzzle-tile:hover { transform: scale(1.02); z-index: 2; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        .tile-selected { outline: 3px solid #ff479b; outline-offset: -3px; z-index: 3; }
+
+        /* Apartado Final / Agradecimiento */
+        .final-container { text-align: center; padding: 40px 20px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3); max-width: 700px; margin: 30px auto; }
+        .final-container h2 { font-family: 'Sacramento', cursive; font-size: 3rem; color: var(--accent-color); margin-bottom: 15px; }
+        .final-container p { font-size: 1.2rem; line-height: 1.8; color: var(--text-color); margin-bottom: 25px; }
+
+        @media (max-width: 768px) {
+            .main-collage { margin: 20px 10px; }
+            header h1 { font-size: 2.8rem; }
+            .final-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>A pesar de la distancia, siempre juntos</h1>
+        <p>Cada mensaje, llamada y momento compartido vale oro</p>
+    </header>
+
+    <div class="container">
+
+        <!-- APARTADO 1: Página Principal -->
+        <div id="section-main" class="page-section">
+            <section class="main-collage">
+                <div class="collage-item"><img src="Foto_collage_1.jpg" alt="Recuerdo 1"></div>
+                <div class="collage-item"><img src="Foto_collage_2.jpg" alt="Recuerdo 2"></div>
+                <div class="collage-item"><img src="Foto_collage_3.jpg" alt="Recuerdo 3"></div>
+                <div class="collage-item"><img src="Foto_collage_4.jpg" alt="Recuerdo 4"></div>
+            </section>
+            <section class="gaming-section">
+                <h2>🎮 Nuestras partidas y ratos divertidos</h2>
+                <div class="gaming-grid">
+                    <div class="gaming-card"><img src="Foto_freefire.jpg" alt="Free Fire"><p>Dúo dinámico en Free Fire 🎯</p></div>
+                    <div class="gaming-card"><img src="Foto_roblox.jpg" alt="Roblox"><p>Pasándola bien jugando en Roblox 🚀</p></div>
+                </div>
+                <button class="btn-action" onclick="cambiarSeccion('section-main', 'section-letters')">Siguiente: Cartitas 💌</button>
+            </section>
+        </div>
+
+        <!-- APARTADO 2: Cartas Sorpresa -->
+        <div id="section-letters" class="page-section hidden">
+            <div class="letters-container">
+                <h2>Sobrecitos Especiales</h2>
+                <p style="margin-bottom: 20px; color: #666;">Elige el sobre que necesites abrir hoy:</p>
+                <div class="envelope-grid">
+                    <div class="envelope" onclick="abrirCarta(1)"><span>🌧️</span><p>Ábreme si estás triste</p></div>
+                    <div class="envelope" onclick="abrirCarta(2)"><span>😄</span><p>Ábreme cuando quieras reír</p></div>
+                    <div class="envelope" onclick="abrirCarta(3)"><span>💭</span><p>Ábreme si me extrañas</p></div>
+                    <div class="envelope" onclick="abrirCarta(4)"><span>❤️</span><p>Ábreme para recordarte algo</p></div>
+                </div>
+                <div id="letter-content" class="letter-modal hidden">
+                    <h3 id="letter-title"></h3>
+                    <p id="letter-text"></p>
+                    <button class="btn-back" onclick="cerrarCarta()">Cerrar sobre</button>
+                </div>
+                <div style="margin-top: 30px;">
+                    <button class="btn-back" onclick="cambiarSeccion('section-letters', 'section-main')">⬅ Volver al inicio</button>
+                    <button class="btn-action" onclick="cambiarSeccion('section-letters', 'section-puzzle')">Siguiente: Rompecabezas 🧩</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO 3: Rompecabezas -->
+        <div id="section-puzzle" class="page-section hidden">
+            <div class="puzzle-container">
+                <h2>Rompecabezas de Nuestro Amor</h2>
+                <p style="color: #666; margin-bottom: 10px;">Toca dos piezas para intercambiarlas y armar nuestra foto:</p>
+                <div class="puzzle-board" id="puzzleBoard"></div>
+                <p id="puzzle-status" style="font-weight: bold; color: var(--accent-color); margin-top: 15px; font-size: 1.1rem;"></p>
+                <div style="margin-top: 25px;" id="puzzle-nav-buttons" class="hidden">
+                    <button class="btn-back" onclick="cambiarSeccion('section-puzzle', 'section-letters')">⬅ Volver a las cartitas</button>
+                    <button class="btn-action" onclick="cambiarSeccion('section-puzzle', 'section-final')">Finalizar ❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO 4: Agradecimiento Final -->
+        <div id="section-final" class="page-section hidden">
+            <div class="final-container">
+                <h2>Gracias por todo, mi amor</h2>
+                <p>
+                    Quiero agradecerte por haber estado conmigo, por cada llamada, por las risas jugando juntos, por mandarme fotos y por cada detalle bonito. 
+                    A pesar de la distancia, me haces muy feliz y valoro muchísimo todo el tiempo que compartimos. 
+                    Gracias por leer las cartitas y completar este pequeño juego hecho con todo mi cariño para ti. ¡Te amo muchísimo! ❤️
+                </p>
+                <button class="btn-back" onclick="reiniciarPagina()">Volver al inicio 🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function cambiarSeccion(actualId, siguienteId) {
+            document.getElementById(actualId).classList.add('hidden');
+            document.getElementById(siguienteId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (siguienteId === 'section-puzzle') {
+                iniciarRompecabezas();
+            }
+        }
+
+        const cartas = {
+            1: { title: "Para cuando estés triste 🌧️", text: "Aunque haya distancia, quiero que sepas que cuentas conmigo para lo que sea. Lee un mensaje mío o recuerda que siempre estoy feliz de hablar contigo para hacerte sentir mejor." },
+            2: { title: "Para cuando quieras reír 😄", text: "Piensa en nuestras pláticas, en las ocurrencias que sacamos de la nada y en cómo jugamos juntos. ¡Me encanta pasar el rato contigo!" },
+            3: { title: "Para cuando me extrañas 💭", text: "Yo también te extraño un montón. Pero recuerda que cada llamada y cada mensajito nos mantienen cerquita. ¡Ya llegará el momento de vernos en persona!" },
+            4: { title: "Para recordarte algo ❤️", text: "Quiero recordarte lo mucho que te quiero, lo especial que eres para mí y lo bien que la paso contigo, sin importar los kilómetros que nos separen." }
+        };
+
+        function abrirCarta(id) {
+            const modal = document.getElementById('letter-content');
+            document.getElementById('letter-title').innerText = cartas[id].title;
+            document.getElementById('letter-text').innerText = cartas[id].text;
+            modal.classList.remove('hidden');
+            modal.style.display = 'block';
+        }
+
+        function cerrarCarta() {
+            const modal = document.getElementById('letter-content');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+        }
+
+        let piezas = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        let piezaSeleccionada = null;
+
+        function iniciarRompecabezas() {
+            document.getElementById('puzzle-status').innerText = "";
+            document.getElementById('puzzle-nav-buttons').classList.add('hidden');
+            
+            do {
+                piezas.sort(() => Math.random() - 0.5);
+            } while (esGanador());
+
+            renderizarTablero();
+        }
+
+        function renderizarTablero() {
+            const board = document.getElementById('puzzleBoard');
+            board.innerHTML = '';
+
+            piezas.forEach((valorOriginal, indiceActual) => {
+                const tile = document.createElement('div');
+                tile.className = 'puzzle-tile';
+                
+                let x = (valorOriginal % 3) * 100;
+                let y = Math.floor(valorOriginal / 3) * 100;
+                tile.style.backgroundPosition = `-${x}px -${y}px`;
+
+                tile.onclick = () => seleccionarPieza(indiceActual);
+                board.appendChild(tile);
+            });
+        }
+
+        function seleccionarPieza(indice) {
+            if (piezaSeleccionada === null) {
+                piezaSeleccionada = indice;
+                document.getElementById('puzzleBoard').children[indice].classList.add('tile-selected');
+            } else {
+                let temp = piezas[piezaSeleccionada];
+                piezas[piezaSeleccionada] = piezas[indice];
+                piezas[indice] = temp;
+
+                piezaSeleccionada = null;
+                renderizarTablero();
+
+                if (esGanador()) {
+                    document.getElementById('puzzle-status').innerText = "🎉 ¡Lo logramos, mi amor! ¡Quedó armado con éxito! ❤️";
+                    document.getElementById('puzzle-nav-buttons').classList.remove('hidden');
+                }
+            }
+        }
+
+        function esGanador() {
+            return piezas.every((val, i) => val === i);
+        }
+
+        function reiniciarPagina() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
